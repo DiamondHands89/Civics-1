@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>We the Players · Diamond Hands Development</title>
+  <meta name="description" content="We the Players: explore how the US government works. The Constitution, the three branches, your rights, how a bill becomes law, and checks and balances.">
+  <meta name="theme-color" content="#0b1840">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap">
+  <link rel="stylesheet" href="css/kit.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+
+  <!-- Home -->
+  <section class="screen" data-screen="home">
+    <header class="top">
+      <div class="logo"><span class="logo__mark" aria-hidden="true">★</span><h1>We the <b>Players</b></h1></div>
+      <button type="button" class="icon-btn" data-mute></button>
+    </header>
+    <div class="wrap">
+      <p class="lede">How does the United States government really work? Explore the Constitution and the three branches, then test yourself on rights, laws and the people who make them.</p>
+      <h2 class="h">Your grade sets the difficulty</h2>
+      <div data-grades></div>
+      <div class="tier" data-tier hidden></div>
+
+      <div class="modes" data-modes hidden>
+        <button type="button" class="mode mode--map" data-open="explore">
+          <span class="mode__icon" aria-hidden="true">🏛️</span><b>Explore the Government</b>
+          <span>Tap through the Constitution, the branches, the states and your rights. Take a quick check on any part.</span>
+        </button>
+        <button type="button" class="mode" data-open="trivia">
+          <span class="mode__icon" aria-hidden="true">❓</span><b>Trivia Run</b>
+          <span>Ten questions on everything civics. Full Classroom Credits.</span>
+        </button>
+        <button type="button" class="mode" data-open="bill">
+          <span class="mode__icon" aria-hidden="true">📜</span><b>Bill to Law</b>
+          <span>Put the steps of lawmaking in order.</span>
+        </button>
+        <button type="button" class="mode" data-open="checks">
+          <span class="mode__icon" aria-hidden="true">⚖️</span><b>Checks &amp; Balances</b>
+          <span>Which branch holds each power, and who does it check?</span>
+        </button>
+      </div>
+
+      <div class="classroom" data-classroom></div>
+      <p class="foot">A <a href="https://diamondhands89.github.io/Diamond-Hub/" target="_blank" rel="noopener">Diamond Hands</a> learning game · Progress saves in this browser.</p>
+    </div>
+  </section>
+
+  <!-- Explore -->
+  <section class="screen" data-screen="explore" hidden>
+    <div class="wrap">
+      <div class="subhead"><button type="button" class="icon-btn" data-go="home" aria-label="Back">←</button><h2>The Government Map</h2></div>
+      <p class="muted small">Tap any part to learn about it. Lines show how power flows from the people.</p>
+      <div class="map" data-map></div>
+      <div class="node" data-node hidden></div>
+    </div>
+  </section>
+
+  <!-- Quiz (trivia and quick checks) -->
+  <section class="screen" data-screen="quiz" hidden>
+    <div class="wrap">
+      <div class="subhead"><button type="button" class="icon-btn" data-quit aria-label="End">✕</button><div class="pips" data-pips></div></div>
+      <article class="card">
+        <span class="card__topic" data-q-topic></span>
+        <h2 class="card__q" data-q></h2>
+        <div class="choices" data-choices></div>
+        <div class="feedback" data-feedback aria-live="polite"></div>
+        <button type="button" class="btn btn--red btn--block" data-next hidden>Next</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- Bill to Law -->
+  <section class="screen" data-screen="bill" hidden>
+    <div class="wrap">
+      <div class="subhead"><button type="button" class="icon-btn" data-quit aria-label="End">✕</button><h2>Bill to Law</h2></div>
+      <p class="muted" data-bill-intro></p>
+      <p class="small muted">Tap the steps in the order they happen. Tap a placed step to take it back.</p>
+      <ol class="slots" data-slots></ol>
+      <div class="pool" data-pool></div>
+      <div class="feedback" data-bill-feedback aria-live="polite"></div>
+      <button type="button" class="btn btn--red btn--block" data-bill-check disabled>Check my order</button>
+      <button type="button" class="btn btn--red btn--block" data-bill-done hidden>See results</button>
+    </div>
+  </section>
+
+  <!-- Checks & Balances -->
+  <section class="screen" data-screen="checks" hidden>
+    <div class="wrap">
+      <div class="subhead"><button type="button" class="icon-btn" data-quit aria-label="End">✕</button><div class="pips" data-cpips></div></div>
+      <article class="card card--power">
+        <span class="card__topic">Who holds this power?</span>
+        <h2 class="card__q" data-power></h2>
+        <div class="branches" data-holder></div>
+        <div data-step2 hidden>
+          <p class="step2">Which branch does it check?</p>
+          <div class="branches" data-target></div>
+        </div>
+        <div class="feedback" data-cfeedback aria-live="polite"></div>
+        <button type="button" class="btn btn--red btn--block" data-cnext hidden>Next</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section class="screen" data-screen="results" hidden>
+    <div class="wrap center">
+      <div class="seal" aria-hidden="true">★</div>
+      <h2 class="results__title" data-r-title></h2>
+      <p class="muted" data-r-sub></p>
+      <div class="earn">
+        <div><b data-r-score></b><span>score</span></div>
+        <div class="earn--cr"><b data-r-credits></b><span>Classroom Credits</span></div>
+      </div>
+      <p class="muted small" data-r-note></p>
+      <div class="actions">
+        <button type="button" class="btn btn--red" data-again>Play again</button>
+        <button type="button" class="btn" data-go="home">Home</button>
+      </div>
+      <div class="review" data-r-review></div>
+    </div>
+  </section>
+</body>
+</html>
